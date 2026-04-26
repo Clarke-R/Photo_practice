@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photosynthesis Quiz</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #4CAF50, #81C784);
+    color: #333;
+}
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+h1 {
+    text-align: center;
+    color: #2E7D32;
+}
+#timer {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #D32F2F;
+    margin-bottom: 15px;
+}
+.question {
+    margin-bottom: 20px;
+}
+.question h3 {
+    margin-bottom: 10px;
+}
+.options label {
+    display: block;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.options input {
+    margin-right: 10px;
+}
+.options label:hover {
+    background-color: #f1f1f1;
+}
+button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-size: 18px;
+    background: #2E7D32;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background: #1B5E20;
+}
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #E8F5E9;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+@media (max-width: 600px) {
+    h1 { font-size: 22px; }
+    button { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Photosynthesis Quiz</h1>
+<div id="timer">Time Remaining: 10:00</div>
+
+<form id="quizForm"></form>
+<button onclick="submitQuiz()">Submit</button>
+<div id="result" class="result"></div>
+</div>
+
+<script>
+const questions = [
+{q:"Which of the following is a raw material for photosynthesis?", options:["Oxygen","Glucose","Carbon dioxide","Chlorophyll"], answer:2},
+{q:"The main product of photosynthesis is", options:["Oxygen","Carbon dioxide","Glucose","Water"], answer:2},
+{q:"Which gas is released as a by-product of photosynthesis?", options:["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"], answer:1},
+{q:"Photosynthesis occurs mainly in the", options:["Mitochondria","Nucleus","Chloroplast","Ribosome"], answer:2},
+{q:"The green pigment responsible for absorbing light energy is", options:["Haemoglobin","Chlorophyll","Melanin","Carotene"], answer:1},
+{q:"Which mineral element is essential for the formation of chlorophyll?", options:["Calcium","Magnesium","Iron","Potassium"], answer:1},
+{q:"Which of the following is NOT a condition necessary for photosynthesis?", options:["Light","Carbon dioxide","Oxygen","Chlorophyll"], answer:2},
+{q:"The equation for photosynthesis can be summarized as:", options:["Glucose + Oxygen → Carbon dioxide + Water","Carbon dioxide + Water → Glucose + Oxygen","Oxygen + Water → Carbon dioxide + Glucose","Carbon dioxide + Oxygen → Water + Glucose"], answer:1},
+{q:"During photosynthesis, light energy is converted into", options:["Mechanical energy","Electrical energy","Chemical energy","Heat energy"], answer:2},
+{q:"Which factor directly affects the rate of photosynthesis?", options:["Soil type","Light intensity","Wind speed","Gravity"], answer:1},
+{q:"The test commonly used to detect starch in a leaf is", options:["Benedict’s test","Iodine test","Biuret test","Litmus test"], answer:1},
+{q:"A leaf must first be boiled in alcohol during a starch test to", options:["Kill the cells","Remove chlorophyll","Soften the leaf","Add colour"], answer:1},
+{q:"Which part of the leaf allows gases to enter and exit?", options:["Veins","Cuticle","Stomata","Epidermis"], answer:2},
+{q:"Which of the following factors is usually limiting at night?", options:["Water","Light","Carbon dioxide","Temperature"], answer:1},
+{q:"The term 'limiting factor' refers to", options:["The factor present in excess","The factor that stops respiration","The factor in shortest supply controlling the rate","The factor that increases temperature"], answer:2},
+{q:"Which colour of light is most effective for photosynthesis?", options:["Green","Blue and red","Yellow","Orange only"], answer:1},
+{q:"In an experiment to test for photosynthesis, part of a leaf is covered to show", options:["Water is needed","Oxygen is produced","Light is required","Chlorophyll is absent"], answer:2},
+{q:"Which substance is transported away from the leaf after photosynthesis?", options:["Oxygen","Carbon dioxide","Glucose (as sucrose)","Water"], answer:2},
+{q:"Which environmental factor affects enzyme activity in photosynthesis?", options:["Wind","Temperature","Soil texture","Altitude"], answer:1},
+{q:"A plant kept in the dark for 48 hours before testing is done to", options:["Increase starch production","Remove stored starch","Kill the plant","Increase chlorophyll"], answer:1}
+];
+
+const form = document.getElementById("quizForm");
+questions.forEach((item, index) => {
+    let div = document.createElement("div");
+    div.classList.add("question");
+    div.innerHTML = `<h3>${index+1}. ${item.q}</h3>`;
+    let optionsDiv = document.createElement("div");
+    optionsDiv.classList.add("options");
+    item.options.forEach((opt, i) => {
+        optionsDiv.innerHTML += `
+        <label>
+            <input type="radio" name="q${index}" value="${i}"> ${opt}
+        </label>`;
+    });
+    div.appendChild(optionsDiv);
+    form.appendChild(div);
+});
+
+function submitQuiz(){
+    let score = 0;
+    questions.forEach((item, index) => {
+        let selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if(selected && parseInt(selected.value) === item.answer){
+            score++;
+        }
+    });
+    let percent = ((score / questions.length) * 100).toFixed(1);
+    document.getElementById("result").innerHTML = `Score: ${score}/${questions.length} <br> Percentage: ${percent}%`;
+}
+
+// TIMER (10 minutes)
+let time = 10 * 60;
+const timerDisplay = document.getElementById("timer");
+
+function updateTimer(){
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    timerDisplay.innerHTML = `Time Remaining: ${minutes}:${seconds}`;
+
+    if(time <= 0){
+        clearInterval(timerInterval);
+        submitQuiz();
+        alert("Time is up! Your quiz has been submitted.");
+    }
+    time--;
+}
+
+let timerInterval = setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
